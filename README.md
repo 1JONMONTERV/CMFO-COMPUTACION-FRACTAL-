@@ -1,5 +1,21 @@
 ﻿# Sistema de Minería Matemática CMFO
 
+## Fundamentos matemáticos
+
+El núcleo matemático del proyecto está en **[`docs/foundations/`](docs/foundations/README.md)**:
+cálculo variacional y geometría espectral sobre el conjunto fractal $T^7_\varphi$,
+con definiciones y demostraciones. Es la parte que se sostiene por sí misma y
+el mejor punto de partida para un lector nuevo.
+
+El mapa completo de la documentación, con el nivel de respaldo de cada
+documento, está en **[`docs/INDEX.md`](docs/INDEX.md)**.
+
+> **Nota sobre el estado de este README.** Las cifras de reducción que aparecen
+> más abajo no están respaldadas por el código actual: el propio script
+> `python/validate_real_coverage.py` reporta una cobertura de 8/100 nonces
+> reales en modo agresivo, no del 100%. La corrección de esta sección es
+> trabajo pendiente y está registrada en `docs/INDEX.md`.
+
 ## Descripción
 
 Sistema completo de minería de Bitcoin usando **análisis matemático puro** en lugar de fuerza bruta ciega.

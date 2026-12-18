@@ -45,3 +45,21 @@ Makefile
 # --- New Logs ---
 *_result.txt
 *_output.txt
+
+# --- Stray Windows-path artifact ---
+D:/
+
+# --- Test reports ---
+pytest-results.xml
+.build-docs/
+htmlcov/
+.coverage
+coverage.xml
+
+# --- Build artifacts not previously listed ---
+*.pyd
+*.pth
+
+# --- Runtime databases at repo root ---
+/cmfo_memory.db
+/cmfo_total.db

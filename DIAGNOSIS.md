@@ -89,6 +89,30 @@ is not a bug to fix; it is the method measuring itself correctly.
 > **Status: open.** The code is honest; the README is not. Correcting it is
 > deferred work. A one-line note was added to `README.md` pointing here.
 
+**Follow-up, 2026-12-18 — tested directly.** The 100 real nonces *do* show a
+genuine non-uniformity in the low byte (KS $D=0.2344$, $p<0.0001$; 72/100 below
+128), while the full 32-bit value is uniform (KS $p=0.65$). So there is a real
+statistical signal, and anyone who reported one was not imagining it.
+
+It confers no mining advantage. `python/test_nonce_structure_falsification.py`
+hashes 400,000 nonces against a real header and splits them by that same low-byte
+range:
+
+| group | n | mean leading zeros | ≥16 zeros |
+|---|---|---|---|
+| low byte < 128 | 200,064 | 0.9971 | 4 |
+| low byte ≥ 128 | 199,936 | 1.0016 | 3 |
+
+Mann-Whitney $p=0.135$; chi-square on $P(\ge 16)$ $p=1.0000$; observed
+$P(\ge16\text{ zeros}) = 1.75\times10^{-5}$ against $2^{-16}=1.53\times10^{-5}$.
+
+The reason the signal is useless: it describes **how miners searched**, not
+**which nonces are valid**. A reported nonce is wherever some miner's enumeration
+halted — ASICs sweep ranges in hardware order and roll extranonce — so the
+distribution of *found* nonces reflects search order. The set of *valid* nonces
+is fixed by SHA-256d and is uniformly scattered. Per-trial success probability is
+$2^{-k}$ for every nonce, which is what the table measures.
+
 ### 2. The "mathematically guided search" is filtered brute force
 
 `solve_hybrid_math.py:95-99` defines its gradient as:

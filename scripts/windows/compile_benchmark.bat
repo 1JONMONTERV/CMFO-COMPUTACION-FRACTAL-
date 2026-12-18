@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 echo [SETUP] Initializing MSVC Environment...
 call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" > nul
 if %ERRORLEVEL% NEQ 0 (

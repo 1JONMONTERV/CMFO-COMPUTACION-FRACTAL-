@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 title CMFO INDUSTRIAL INGESTION (PARALLEL)
 color 0A
 echo ==================================================

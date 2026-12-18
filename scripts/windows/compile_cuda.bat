@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 echo [BUILD] Compilando CMFO CUDA Kernel Nativo...
 
 REM Configurar entorno de Visual Studio

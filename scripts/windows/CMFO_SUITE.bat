@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 title CMFO FRACTAL SUITE (GPU/CPU HYBRID)
 color 0b
 

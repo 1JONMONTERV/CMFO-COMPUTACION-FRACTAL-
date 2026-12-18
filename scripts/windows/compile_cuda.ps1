@@ -1,3 +1,4 @@
+Set-Location (Join-Path $PSScriptRoot "..\..")
 # Script de compilación CUDA para CMFO
 # Configura el entorno y compila el kernel nativo
 

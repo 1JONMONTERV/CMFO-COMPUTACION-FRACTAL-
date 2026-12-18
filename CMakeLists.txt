@@ -73,6 +73,13 @@ elseif(EXISTS "${CMAKE_SOURCE_DIR}/cuda")
   message(WARNING "CUDA sources present but ENABLE_CUDA is OFF. Pass -DENABLE_CUDA=ON to enable CUDA build.")
 endif()
 
-# Enable tests and add tests folder
+# Enable tests and add tests folder.
+# Guarded: commit 3f89302 deleted tests/, which made configuration fail
+# outright. Restoring that tree is tracked as deferred work; until then a
+# missing tests/ degrades to "no tests" instead of breaking the build.
 enable_testing()
-add_subdirectory(tests)
+if(EXISTS "${CMAKE_SOURCE_DIR}/tests/CMakeLists.txt")
+  add_subdirectory(tests)
+else()
+  message(STATUS "tests/CMakeLists.txt not found - skipping test targets.")
+endif()

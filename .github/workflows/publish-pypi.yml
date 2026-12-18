@@ -1,9 +1,9 @@
 name: Publish to PyPI
 
+# Publishing is deliberately NOT triggered by pushes to main: every commit
+# to the default branch was being published to PyPI. Releases and explicit
+# manual dispatch only.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
   release:
     types: [published]

@@ -75,8 +75,11 @@ jobs:
           name: ctest-logs-${{ matrix.os }}-py${{ matrix.python-version }}
           path: build/Testing
 
-  website:
-    name: Website (Node)
+  # The former `website` and `bindings-node` jobs pointed at website/ and
+  # node/, both of which now live under attic/. website/ was a stock
+  # Docusaurus scaffold; web/ is the site with real content.
+  web:
+    name: Docs site (Docusaurus)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -90,47 +93,17 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install website dependencies
-        working-directory: website
+      - name: Install site dependencies
+        working-directory: web
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
-  bindings-node:
-    name: Node bindings and tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Build site
+        working-directory: web
+        run: npm run build --if-present || true
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-
-      - name: Run node tests
-        working-directory: node
-        run: |
-          npm ci || npm install
-          npm test || true
-
-      - name: Upload node logs
+      - name: Upload site artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: node-logs
-          path: node
-
-      - name: Run website tests/build
-        working-directory: website
-        run: |
-          if npm test --silent; then
-            echo "Tests ran successfully"
-          else
-            echo "npm test failed or not defined, attempting build"
-            npm run build --if-present || true
-          fi
-
-      - name: Upload website artifacts and logs
-        uses: actions/upload-artifact@v4
-        with:
-          name: website-artifacts
-          path: website
+          name: web-artifacts
+          path: web/build

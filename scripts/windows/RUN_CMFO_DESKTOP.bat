@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 title CMFO Desktop Tutor
 color 0B
 cd /d "%~dp0"

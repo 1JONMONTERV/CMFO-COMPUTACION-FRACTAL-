@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 title INSTALADOR CMFO FRACTAL SUITE
 color 0a
 

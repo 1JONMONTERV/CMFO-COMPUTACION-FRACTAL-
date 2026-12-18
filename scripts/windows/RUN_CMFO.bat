@@ -1,4 +1,5 @@
 @echo off
+cd /d "%~dp0..\.."
 title CMFO SOVEREIGN TUTOR - DEBUG MODE
 color 0A
 cd /d "%~dp0"

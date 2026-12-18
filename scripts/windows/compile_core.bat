@@ -1,3 +1,5 @@
+@echo off
+cd /d "%~dp0..\.."
 
 @echo off
 echo [BUILD] Buscando compilar cmfo_core.dll para CMFO Benchmark...

@@ -20,6 +20,10 @@ carries — read it before citing anything.
 Folders have their own `CLAUDE.md`; they load automatically when you read
 inside them and carry the detail this file omits.
 
+**Read `DIAGNOSIS.md` first.** It records what is demonstrated versus asserted,
+with the command behind each finding — including several prominent claims that
+the repository's own code refutes.
+
 ## Commands
 
 ### Python tests — run from `python/`

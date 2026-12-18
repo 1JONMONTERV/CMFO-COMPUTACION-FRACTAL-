@@ -1,5 +1,8 @@
 # Documentation index
 
+> For the repository's overall state — what is demonstrated, what is refuted,
+> and what to do next — see [`DIAGNOSIS.md`](../DIAGNOSIS.md) at the root.
+
 A map of this repository's documentation, sorted by **what kind of thing it is**
 rather than by date. The tiers below are the point of the index: they say how
 much weight a document can carry.

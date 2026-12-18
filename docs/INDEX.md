@@ -96,7 +96,9 @@ Also: `audit/`, `blog/`, `communication/`, `general/`, `science/`,
 **`experimental/archived_claims/`** (32 files) — imported `.docx`/`.pdf`
 manifestos and a `.rar`, none peer-reviewed, several making extraordinary
 claims (derivations of particle masses, refutation of the Standard Model).
-`experimental/claims_audit.md` holds extracted text.
+`experimental/claims_audit.md` holds extracted text, and
+**[`experimental/archived_claims/WARNING.md`](experimental/archived_claims/WARNING.md)**
+states the caveats in Spanish and English.
 
 > **Nothing in this directory is medical, health or safety advice.**
 > `Parte_5_Manifiesto_Ley_Fractal_Curacion_VIH.docx` describes a purported HIV

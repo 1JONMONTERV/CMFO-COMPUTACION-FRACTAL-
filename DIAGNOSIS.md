@@ -241,10 +241,15 @@ extract, asserting viral replication ceases within 48 hours and that
 antiretrovirals become unnecessary. This is unvalidated and contradicts
 established medicine; acting on it could cost someone their life.
 
-Per your decision the file stays with a warning. `docs/INDEX.md` carries that
-notice; a `WARNING.md` inside the folder itself is still **open**. If this
-repository is ever made public or shared, revisit removal — a disclaimer in an
-index is weak protection for a document that reads as a clinical finding.
+Per your decision the file stays, with a warning. **Done 2026-12-18:**
+[`docs/experimental/archived_claims/WARNING.md`](docs/experimental/archived_claims/WARNING.md)
+states, in Spanish and English, that nothing in the folder is medical advice,
+names the HIV document explicitly, and says plainly not to stop or alter
+antiretroviral treatment.
+
+The repository is **public**, so that document has been publicly visible
+throughout. A disclaimer is weaker protection than removal for something that
+reads as a clinical finding; the option to remove it remains open.
 
 ---
 

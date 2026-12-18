@@ -110,5 +110,5 @@ formatter.
 Tracked in `docs/INDEX.md` and the cleanup plan: audit the 15 proofs in
 `docs/foundations/`, restore the deleted test tree, write a claims registry,
 correct the README's mining figures, collapse the three `cmfo` packages,
-remove `|| true` from CI, add `archived_claims/WARNING.md`, and add a numeric
+remove `|| true` from CI,  and add a numeric
 check for the LaTeX constants.

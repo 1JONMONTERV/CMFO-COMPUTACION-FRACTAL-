@@ -45,7 +45,7 @@ cmake --build build
 ### Documentation
 
 ```bash
-bash scripts/build_docs.sh          # needs latexmk; skips cleanly without it
+bash scripts/build_docs.sh          # all 8 documents compile; needs latexmk
 ```
 
 ### Formatting

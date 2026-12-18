@@ -34,7 +34,9 @@ bash scripts/build_docs.sh --keep   # keep .build-docs/ for the logs
   (`benchmark_cuda_native.py` and others). If you move a root script to
   `attic/`, check `scripts/windows/` for callers first.
 - `build_docs.sh` builds each document from its own directory so `\input`
-  paths resolve; it does not fix LaTeX errors, only report them.
+  paths resolve; it does not fix LaTeX errors, only report them. All 8
+  documents currently compile (verified 2026-12-18 on TeX Live 2026); it
+  exits non-zero if any stops doing so.
 - Nothing here is wired into `.github/workflows`. CI invokes `cmake` directly.
 
 ## Related

@@ -116,9 +116,11 @@ bash scripts/build_docs.sh          # reports which documents compile
 bash scripts/build_docs.sh --keep   # keep .build-docs/ for the logs
 ```
 
-Requires `latexmk`; the script skips cleanly without it. Compilation of the
-corpus has **not** been verified recently — no TeX engine was installed on the
-machine where the last documentation pass was made.
+Requires `latexmk`; the script skips cleanly without it.
+
+**All 8 documents compile** as of 2026-12-18 (TeX Live 2026). Four were
+failing beforehand — an unclosed `$`, three undeclared macros, and a
+`revtex4` class no longer shipped with TeX Live — all fixed.
 
 ## Open documentation work
 

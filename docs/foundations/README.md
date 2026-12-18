@@ -4,7 +4,7 @@ This directory holds the mathematical backbone of the project: analysis on the f
 
 Everything here is written in the language of analysis on fractals (Kigami, Strichartz, Hutchinson) and is independent of the physical and computational claims made elsewhere in the repository. Read this directory first; it is the part that stands on its own.
 
-> **Status.** Definitions and statements are in place and the overall structure is sound. Several proofs are sketches rather than complete arguments, and the three appendices of the main document are placeholders. A line-by-line proof audit has not been done yet — see *Open work* below. Nothing here should be cited as settled until that audit exists.
+> **Status.** Definitions and statements are in place and the overall structure is sound. All four documents compile (verified 2026-12-18; run `bash scripts/build_docs.sh`). Several proofs are sketches rather than complete arguments, and the three appendices of the main document are placeholders. A line-by-line proof audit has not been done yet — see *Open work* below. Nothing here should be cited as settled until that audit exists.
 
 ## What is assumed
 

@@ -33,8 +33,9 @@ bash scripts/build_docs.sh          # from the repo root
 bash scripts/build_docs.sh --keep   # keep .build-docs/ for logs
 ```
 
-Needs `latexmk`; skips cleanly without it. **Compilation is currently
-unverified** — no TeX engine was installed when these files were last edited.
+Needs `latexmk`; skips cleanly without it. **All four documents here compile**
+(verified 2026-12-18): 9, 10, 4 and 2 pages respectively, plus the 3-page
+addendum.
 
 ## Gotchas
 

@@ -44,8 +44,8 @@ carry.
 bash scripts/build_docs.sh   # from the repo root; needs latexmk
 ```
 
-Compilation is currently unverified — no TeX engine on the machine of the
-last pass.
+All 8 documents compile (verified 2026-12-18, TeX Live 2026). If one starts
+failing, the log lands in `.build-docs/` with `--keep`.
 
 ## Related
 

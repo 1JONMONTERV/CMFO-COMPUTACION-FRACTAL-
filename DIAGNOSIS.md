@@ -19,11 +19,19 @@ liability, and they are entangled.**
 
 The asset is `docs/foundations/`: ~1,500 lines of LaTeX developing variational
 calculus and spectral geometry on the fractal set $T^7_\varphi$, with
-definitions stated before theorems and proofs attached. It cites the right
-literature (Kigami, Strichartz, Hutchinson) and uses the right machinery. It is
-unfinished — several proofs are sketches and the load-bearing appendix is a
-placeholder — but it is real mathematics, and it is independent of everything
-below.
+definitions stated before theorems and the right literature behind it (Kigami,
+Strichartz, Hutchinson). It is independent of everything below, and it is the
+only part of the repository worth building on.
+
+A proof audit of its main document ([`PROOF_AUDIT.md`](docs/foundations/PROOF_AUDIT.md),
+2026-12-18) found that document's calculus does **not** hold: it differentiates
+with classical partial derivatives on a set it has just proved totally
+disconnected, so 8 of its 16 statements are broken or absent and only 3 are
+verified. The programme itself is not thereby refuted — the repository already
+contains the correct instrument, `..._Covariante_v1.3.tex`, built on Dirichlet
+forms, which is now canonical and awaits its own audit. So the asset is real but
+thinner than it looked: a sound question, the right tools on the shelf, and one
+of three treatments shown to be the wrong one.
 
 The liability is that the repository's most prominent claims are refuted by its
 own tooling, and the arithmetic in its flagship physics document fails on a
@@ -220,13 +228,15 @@ index is weak protection for a document that reads as a clinical finding.
 
 Ordered by value per effort.
 
-1. **Audit the 15 proofs in `CMFO_Fractal_Variational_Calculus.tex`.** The
-   chain is Leibniz → integration by parts → Euler–Lagrange → coercivity →
-   Lax–Milgram. Two questions decide it: **is $H^{1,2}_\varphi$ complete**, and
-   **is the coercivity constant bounded away from zero on $T^7_\varphi$?**
-   Lax–Milgram needs both; both are currently asserted, and Appendix B — "complete
-   proof of fractal Lax–Milgram" — is a one-line placeholder. This is the only
-   task that *adds* credibility rather than removing false claims.
+1. ~~**Audit the 15 proofs in `CMFO_Fractal_Variational_Calculus.tex`.**~~
+   **Done 2026-12-18 — [`docs/foundations/PROOF_AUDIT.md`](docs/foundations/PROOF_AUDIT.md).**
+   Outcome: the chain does not hold, and breaks earlier than expected — the
+   document differentiates with classical $\partial_{\theta_i}$ on a set it has
+   just proved totally disconnected. 3 of 16 statements verified, 8 broken or
+   absent; Thm 4.1 is false as written and Thm 7.2 contradicts Prop 8.1.
+   **`..._Covariante_v1.3.tex` (Dirichlet forms) is now canonical.**
+   *Next:* audit v1.3 — different open questions (is the energy form closable,
+   is the gauge perturbation relatively bounded).
 2. **Correct `README.md`.** It is the first thing anyone reads and it is the
    most clearly refuted document in the repository.
 3. **Restore the 64 deleted files** from `3f89302^` and publish the real pass

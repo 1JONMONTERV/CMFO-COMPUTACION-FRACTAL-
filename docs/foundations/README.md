@@ -4,7 +4,16 @@ This directory holds the mathematical backbone of the project: analysis on the f
 
 Everything here is written in the language of analysis on fractals (Kigami, Strichartz, Hutchinson) and is independent of the physical and computational claims made elsewhere in the repository. Read this directory first; it is the part that stands on its own.
 
-> **Status.** Definitions and statements are in place and the overall structure is sound. All four documents compile (verified 2026-12-18; run `bash scripts/build_docs.sh`). Several proofs are sketches rather than complete arguments, and the three appendices of the main document are placeholders. A line-by-line proof audit has not been done yet — see *Open work* below. Nothing here should be cited as settled until that audit exists.
+> **Status.** A line-by-line proof audit of the main document was completed on
+> 2026-12-18: **[`PROOF_AUDIT.md`](PROOF_AUDIT.md)**. Its finding is that the
+> 1.1 document's calculus does not hold — it differentiates with classical
+> partial derivatives on a set it has just proved totally disconnected. Three of
+> its sixteen statements are verified; eight are broken or absent.
+>
+> **The Dirichlet-form document `..._Covariante_v1.3.tex` is therefore
+> canonical**, and the reading order below reflects that. All four documents
+> compile (`bash scripts/build_docs.sh`). Nothing here should be cited as
+> settled.
 
 ## What is assumed
 
@@ -35,14 +44,14 @@ In dependency order — each result leans on the ones above it:
 4. **Leibniz rule** for the fractal covariant derivative. *Proved.*
 5. **Fractal integration by parts / Green identity.** *Proved.*
 6. **Fractal Euler–Lagrange equations**, from 5. *Proved.*
-7. **Coercivity of the bilinear form** $B$ for $\lambda$ large. *Proof is a two-line sketch* — it asserts $g^{ij}_{(\varphi)}$ is uniformly positive definite without establishing it. This is the load-bearing step.
-8. **Fractal Lax–Milgram**, and existence/uniqueness of weak static solutions as a corollary. *Stated as a direct application of classical Lax–Milgram*; valid only if $H^{1,2}_\varphi$ is a Hilbert space (completeness is asserted, not proved) and 7 holds.
+7. **Coercivity of the bilinear form** $B$ for $\lambda$ large. **Not well-posed** — it contracts against metric components $g^{ij}_{(\varphi)}$ that a totally disconnected set does not possess, and its proof cites a lower bound on $\mathcal{K}$, which does not appear in the form at all.
+8. **Fractal Lax–Milgram**, and existence/uniqueness of weak static solutions. **The classical theorem restated** with $H^{1,2}_\varphi$ substituted; no fractal-specific content. *Correction to an earlier version of this file: completeness of $H^{1,2}_\varphi$ is NOT merely asserted — the space is defined as a completion, so it is complete by construction. The open question is the classical "$H=W$" problem, whether that completion embeds in $L^2$ as functions rather than ideal elements.*
 9. **Hamiltonian formalism, symplectic structure, unitary evolution**, and a BCH-based link to the discrete CMFO automaton.
 
 ## Reading order
 
-1. `CMFO_Fractal_Variational_Calculus.tex` — "Versión Formal 1.1". The most complete treatment: hypotheses → fractal torus → covariant derivative → variational calculus → existence and uniqueness → Hamiltonian → operator algebra → discrete automaton → reproducible implementation with an error bound. **Start here.**
-2. `CMFO_Calculo_Variacional_Fractal_Covariante_v1.3.tex` — the same programme rebuilt on **Dirichlet forms**, which is the standard machinery for calculus on fractals. Mathematically the more careful of the two: it separates toroidal *topology* from fractal *measure* explicitly, and closes with a checklist of objections. Read it second; where the two disagree, this one is likelier right.
+1. `CMFO_Calculo_Variacional_Fractal_Covariante_v1.3.tex` — **canonical. Start here.** The programme built on **Dirichlet forms**, the standard machinery for calculus on fractals. It separates toroidal *topology* from fractal *measure* explicitly — the exact confusion that defeats the 1.1 — and closes with a checklist of objections.
+2. `CMFO_Fractal_Variational_Calculus.tex` — "Versión Formal 1.1". The widest scope (covariant derivative → variational calculus → existence → Hamiltonian → operator algebra → discrete automaton → implementation), and the most readable overview of where the programme is going. **Superseded as a proof source:** see [`PROOF_AUDIT.md`](PROOF_AUDIT.md). Read it for the arc, not for the results.
 3. `CMFO_Calculo_Variacional_Fractal_Covariante_v2.tex` — "Blindaje Analítico". A condensed hardening using Cipriani–Sauvageot derivations and RMM spaces; elliptic and hyperbolic regimes separated.
 4. `CMFO_Geometria_Espectral_No_Conmutativa.tex` — spectral triple over $T^7_\varphi$, Connes distance, spectral action. A separate line of work.
 5. `addenda/CMFO_Auditoria_Formal_Addendum.tex` — formal audit addendum.
@@ -52,7 +61,8 @@ These three variational documents are **not** successive drafts of one text; the
 
 ## Open work
 
-- A proof audit, in the order listed above. The two questions that decide whether the chain holds: **is $H^{1,2}_\varphi$ complete**, and **is the coercivity constant bounded away from zero on $T^7_\varphi$?** Lax–Milgram needs both, and neither is currently established.
+- **Done:** the proof audit — [`PROOF_AUDIT.md`](PROOF_AUDIT.md). The two questions it was commissioned to answer turned out not to be the binding constraint; the construction fails earlier, at the covariant derivative.
+- **Next:** audit `..._Covariante_v1.3.tex`, now the load-bearing document. Its open questions are different: whether the energy form is closable, and whether the gauge perturbation is relatively bounded.
 - Appendices A (Dirichlet forms summary), B (complete fractal Lax–Milgram proof) and C (Julia reference code) of document 1 are **one-line placeholders**. Appendix B is where the result above would actually be earned.
 - Reconcile the three treatments, or state plainly which is canonical.
 

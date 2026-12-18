@@ -26,10 +26,12 @@ symplectic structure, and a spectral triple. Four LaTeX documents with
 definitions and proofs, and a README stating exactly what is assumed, defined
 and proved, including where the proofs are still sketches.
 
-This is the only tier whose claims are argued rather than asserted. Its README
-is also candid about the gaps: the coercivity and completeness steps that
-fractal Lax–Milgram rests on are asserted, and three appendices of the main
-document are placeholders. A line-by-line proof audit has not been done.
+This is the only tier whose claims are argued rather than asserted — and the
+only one with a **completed proof audit**: [`foundations/PROOF_AUDIT.md`](foundations/PROOF_AUDIT.md)
+(2026-12-18). That audit found the 1.1 document's calculus does not hold (3 of
+16 statements verified), and promoted the Dirichlet-form treatment
+`..._Covariante_v1.3.tex` to canonical. Read the audit before citing anything
+from this directory.
 
 ## Specification — what the code does
 

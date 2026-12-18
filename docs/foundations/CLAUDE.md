@@ -4,10 +4,11 @@
 existence and uniqueness, Hamiltonian and symplectic structure, and a spectral
 triple. This is the part of the project that argues rather than asserts.
 
-**Status: the strongest material here, with known gaps.** Structure is sound
-and the literature is the right literature (Kigami, Strichartz, Hutchinson).
-Several proofs are sketches and three appendices are placeholders. No
-line-by-line audit has been done.
+**Status: audited 2026-12-18 — see `PROOF_AUDIT.md`.** The literature is the
+right literature (Kigami, Strichartz, Hutchinson), but the 1.1 document's
+calculus does not hold: it uses classical partial derivatives on a set it has
+just proved totally disconnected. 3 of 16 statements verified, 8 broken or
+absent. **`..._Covariante_v1.3.tex` (Dirichlet forms) is now canonical.**
 
 Read `README.md` in this directory first — it states what is assumed, defined
 and proved, and in what order.
@@ -44,12 +45,16 @@ addendum.
   dimension $\log 7/\log\varphi \approx 4.04$. The "7" counts the IFS maps and
   the ambient dimension. Much of the rest of the repository reads as though it
   were a smooth 7-manifold; it isn't.
-- **The load-bearing step is weak.** Coercivity of the bilinear form is a
-  two-line sketch asserting uniform positive-definiteness of
-  $g^{ij}_{(\varphi)}$ without establishing it, and fractal Lax–Milgram is
-  stated as a direct application of the classical theorem — which needs
-  $H^{1,2}_\varphi$ to be a Hilbert space, asserted but not proved. Existence
-  and uniqueness of weak solutions depends on both.
+- **The break is at the covariant derivative, not at coercivity.** `\partial_{\theta_i}`
+  has no meaning on a totally disconnected set; if read as zero, the Sobolev
+  norm collapses to $L^2$ and $\Delta^{(\varphi)}_A$ becomes a bounded
+  multiplication operator. Everything downstream inherits this.
+- **Thm 4.1 (integration by parts) is false as written** — the two sides differ
+  by $2\int f A_i g\,d\mu$, which vanishes only if $A_i \equiv 0$ or is
+  skew-adjoint. The document declares $\mathfrak{g}\cong\mathbb{R}^7$ for
+  $G=U(1)^7$, whose algebra is actually $(i\mathbb{R})^7$ — so $A_i$ is
+  self-adjoint and the cross terms add instead of cancelling.
+- **Thm 7.2 contradicts Prop 8.1** on numerical error. Prop 8.1 is correct.
 - **Appendices A, B and C are one-line stubs**, including "complete proof of
   fractal Lax–Milgram". That is where the result above would be earned.
 - Do not cite anything here as settled until the audit exists.

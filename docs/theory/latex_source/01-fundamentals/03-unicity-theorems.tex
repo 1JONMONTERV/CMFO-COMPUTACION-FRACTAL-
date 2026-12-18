@@ -7,8 +7,28 @@ computationally consistent.
 Each theorem refers back to the definitions and algebra developed in
 Sections~\ref{sec:torus-definition} and~\ref{sec:hopf-algebra}.
 
-We state the theorems concisely here and provide all full proofs in the 
-Appendices.
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Status of this section.} The twenty statements below are
+\emph{conjectures}. Earlier versions promised ``full proofs in the
+Appendices''; no such proofs exist here or anywhere else in this
+repository, and the only appendix of this document concerns logical and
+metaphysical limits. The statements are kept because they record the
+intended structure of the framework, not because they have been
+established.
+
+\medskip
+Three are false as written and are annotated below: Theorem 1.3 (the
+bracket is symmetric, so it is not a Lie bracket), Theorem 1.4 (the sum
+is increasing, so it is minimised at $d=1$) and Theorem 1.12 (the stated
+identity is off by an order of magnitude).
+
+\medskip
+For results in this project that \emph{are} proved, see
+\texttt{docs/foundations/}.
+\end{minipage}}
+\end{center}
+\bigskip
 
 \subsection{Theorem 1.1 — Dimensional Unicity}
 \label{thm:unicity-d-summary}
@@ -36,34 +56,74 @@ ensuring conservation of fractal information along all modes.
 
 \subsection{Theorem 1.3 — Closure of the Commutator}
 
-\begin{theorem}[Commutator Closure]
+\begin{conjecture}[Commutator Closure]
 \[
 [e_i, e_j]
     = \varphi^{-(i+j)}\, e_{(i+j)\bmod 7},
 \]
-and no other terms appear.  
+and no other terms appear.
 Thus the Lie algebra closes exactly on the seven fractal generators.
-\end{theorem}
+\end{conjecture}
+
+\begin{remark}[False as stated]
+The right-hand side is \emph{symmetric} under $i \leftrightarrow j$, so the
+expression gives $[e_i,e_j]=[e_j,e_i]$. A Lie bracket must be antisymmetric,
+$[e_i,e_j]=-[e_j,e_i]$, which forces $[e_i,e_j]=0$ for all $i,j$ --- the
+abelian algebra, not a closure on seven generators. Setting $i=j$ makes the
+failure concrete: the formula gives
+$[e_i,e_i]=\varphi^{-2i}e_{2i \bmod 7} \neq 0$, whereas alternativity requires
+$[e_i,e_i]=0$.
+
+A structure constant of the form $c_{ij}\,\varphi^{-(i+j)}e_{(i+j)\bmod 7}$
+with $c_{ij}=-c_{ji}$ could be antisymmetric; the Jacobi identity would then
+have to be checked separately. No such check appears in this document.
+\end{remark}
 
 \subsection{Theorem 1.4 — Minimal Fractal Vacuum Energy}
 
-\begin{theorem}[Minimal Vacuum Energy]
+\begin{conjecture}[Minimal Vacuum Energy]
 Among all dimensions $d\ge 1$, the vacuum energy density
 \[
 E_0(d) = \sum_{i=0}^{d-1} \varphi^{-i}
 \]
 is minimized at $d=7$.
-\end{theorem}
+\end{conjecture}
+
+\begin{remark}[False as stated]
+$E_0$ is a partial sum of strictly positive terms, so
+$E_0(d+1)-E_0(d)=\varphi^{-d}>0$ for every $d$: the sequence is strictly
+increasing and its minimum over $d\ge1$ is $E_0(1)=1$, at $d=1$. Numerically,
+for $d=1,\dots,8$:
+\[
+1,\;\; 1.6180,\;\; 2.0000,\;\; 2.2361,\;\; 2.3820,\;\; 2.4721,\;\;
+\underbrace{2.5279}_{d=7},\;\; 2.5623 .
+\]
+The value at $d=7$ is the seventh-largest, not the smallest. As
+$d\to\infty$, $E_0 \to \dfrac{1}{1-\varphi^{-1}} = \dfrac{\varphi}{\varphi-1}
+= \varphi^{2} = \varphi+1 \approx 2.618$ (using $\varphi-1=\varphi^{-1}$), so
+the sum is bounded but never minimal at $d=7$.
+
+Singling out $d=7$ would require a functional with an interior optimum --- for
+instance a cost balancing a decreasing term against an increasing one. No such
+functional is given.
+\end{remark}
 
 \subsection{Theorem 1.5 — Minimal Gauge Coupling}
 
-\begin{theorem}[Minimal Coupling]
-The electromagnetic coupling is uniquely determined by the 
+\begin{conjecture}[Minimal Coupling]
+The electromagnetic coupling is uniquely determined by the
 third fractal mode:
 \[
 \alpha^{-1}=4\pi\varphi^3.
 \]
-\end{theorem}
+\end{conjecture}
+
+\begin{remark}[Refuted]
+$4\pi\varphi^{3}=53.2320\ldots$, against the measured
+$\alpha^{-1}=137.035999084(21)$ --- a factor of $2.574$ apart. See
+Section~\ref{sec:alpha-refuted} for the full evaluation and withdrawal of
+this claim.
+\end{remark}
 
 \subsection{Theorem 1.6 — Unique Eigenfrequency Spacing}
 
@@ -116,13 +176,29 @@ is invariant under the fractal automaton evolution.
 
 \subsection{Theorem 1.12 — Maximal Information Capacity}
 
-\begin{theorem}[Information Capacity]
+\begin{conjecture}[Information Capacity]
 The maximum information per degree of freedom is
 \[
 \mathcal{C}_{\max} = \sum_{i=0}^{6}\varphi^{-i}=\varphi^{-3},
 \]
 the same quantity that fixes $\alpha^{-1}$.
-\end{theorem}
+\end{conjecture}
+
+\begin{remark}[False as stated]
+The two sides differ by more than a factor of ten:
+\[
+\sum_{i=0}^{6}\varphi^{-i} = 2.5278640\ldots,
+\qquad
+\varphi^{-3} = 0.2360679\ldots
+\]
+They cannot be equal for any $\varphi>1$: every term of the sum is positive
+and the $i=0$ term alone is $1$, so the sum exceeds $1$, while
+$\varphi^{-3}<1$. The identification of $\mathcal{C}_{\max}$ with the
+quantity appearing in the $\alpha$ conjecture therefore does not hold, and
+with the $\alpha$ conjecture itself refuted
+(Section~\ref{sec:alpha-refuted}) the link carries no weight in either
+direction.
+\end{remark}
 
 \subsection{Theorem 1.13 — Fractal Laplacian Structure}
 

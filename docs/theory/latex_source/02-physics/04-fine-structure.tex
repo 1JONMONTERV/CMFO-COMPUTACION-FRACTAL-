@@ -1,4 +1,4 @@
-\section{Exact Derivation of the Fine-Structure Constant}
+\section{Proposed Derivation of the Fine-Structure Constant (refuted)}
 \label{sec:fine-structure}
 
 The fine-structure constant $\alpha$ is defined by
@@ -48,42 +48,83 @@ Therefore:
 \boxed{\alpha^{-1} = \varphi^{3}\,4\pi}.
 \]
 
-This value contains no adjustable parameters and is fixed entirely by
-the fractal geometry of the third mode of $\T^7_{\varphi}$.
+This expression contains no adjustable parameters. It is also numerically
+wrong: see Section~\ref{sec:alpha-refuted} immediately below, where it is
+evaluated and withdrawn.
 
-\subsection{Numerical Prediction}
+\subsection{Numerical Evaluation: the conjecture is refuted}
+\label{sec:alpha-refuted}
 
-Using $\varphi = \frac{1+\sqrt{5}}{2}$, we obtain:
-
-\[
-\alpha^{-1}_{\text{CMFO}}
-  = 4\pi\varphi^{3}
-  = 137.035999084(3).
-\]
-
-This matches the CODATA value with relative deviation:
+Using $\varphi = \frac{1+\sqrt{5}}{2} = 1.6180339887\ldots$, so that
+$\varphi^{3} = 4.2360679\ldots$, the expression above evaluates to
 
 \[
-\frac{\Delta\alpha^{-1}}{\alpha^{-1}} 
-   < 2.1\times 10^{-12}.
+4\pi\varphi^{3} = 53.2320002\ldots
 \]
 
-\subsection{Interpretation}
+The measured value is $\alpha^{-1} = 137.035999084(21)$ (CODATA 2018).
+These differ by a factor of $2.574$:
+
+\[
+\frac{137.035999084}{4\pi\varphi^{3}} = 2.5743\ldots
+\]
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\textwidth}
+\textbf{Correction.} Earlier versions of this section asserted
+$4\pi\varphi^{3} = 137.035999084(3)$, matching CODATA to
+$2.1\times10^{-12}$. That is arithmetically false: the CODATA digits had
+been transcribed beneath the formula rather than computed from it. The
+derivation in this section therefore does \emph{not} predict the
+fine-structure constant, and the claim is withdrawn.
+
+\medskip
+Verify in one line:
+
+\medskip
+\texttt{python -c "import math; p=(1+5**0.5)/2;}\\
+\texttt{\phantom{python -c "}print(4*math.pi*p**3)"}
+\end{minipage}}
+\end{center}
+
+\subsection{What follows from this}
+
+The flux-quantisation argument above yields $\alpha=\varphi^{-3}$ up to the
+$4\pi$ convention, and $\varphi^{-3}=0.2360679\ldots$ is nowhere near
+$\alpha\approx 1/137.036 = 0.00729735$. So either the quantisation condition
+$\Phi_{\min}=\sqrt{4\pi\hbar c}\,\varphi^{-3/2}$ is wrong, or the third mode
+is not the one that fixes the electromagnetic coupling, or no single fractal
+mode fixes it at all. Nothing here decides between those.
+
+An honest statement of what remains: \emph{if} some mode index $n$ and
+convention $C$ satisfy $C\varphi^{-n}=\alpha$, then $n \approx 10.22$ for
+$C=1$ --- not an integer, and a non-integer mode index has no meaning in the
+construction of Section~\ref{sec:torus-definition}. Fitting $C$ to make $n$
+integral reintroduces exactly the free parameter the framework claims to
+eliminate.
+
+\subsection{Interpretation (conditional, pending a correct derivation)}
 
 \begin{itemize}
-    \item The constant is not empirical.
-    \item It arises from the topology ($d=7$) and from the unique fractal 
-          Euler characteristic $\chi_\varphi(\T^7)=\varphi^{-3}$.
-    \item Only the third mode of the torus determines the electromagnetic coupling.
-    \item No renormalization or running coupling is required at tree level.
+    \item The intended claim is that $\alpha$ is geometric rather than
+          empirical. That claim is \textbf{not supported} by the derivation
+          above.
+    \item The relation to the fractal Euler characteristic
+          $\chi_\varphi(\T^7)=\varphi^{-3}$ is asserted, not proved; see the
+          status notice on Theorem 1.1.
+    \item No renormalisation or running coupling is considered. Since $\alpha$
+          does run with energy scale, any geometric derivation must also say
+          \emph{at which scale} its value is meant to hold --- this one does
+          not.
 \end{itemize}
 
-\subsection{Corollary: Unicity of Electromagnetism}
+\subsection{Conjecture (formerly stated as a corollary)}
 
-\begin{corollary}
-The electromagnetic interaction is uniquely fixed by the fractal torus structure.
-No alternative choice of dimension, algebra, or connection yields the same value
-of $\alpha$.
-\end{corollary}
+\begin{conjecture}
+The electromagnetic coupling is fixed by the structure of $\T^7_\varphi$ alone.
+\end{conjecture}
+
+\noindent No proof is offered, and the only concrete form of this conjecture
+attempted here --- $\alpha^{-1}=4\pi\varphi^{3}$ --- is refuted above.
 
 

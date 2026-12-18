@@ -295,6 +295,33 @@ itself. **Every statement about calculus on it is affected by G1.**
 
 ## Summary
 
+## Repairs applied (2026-12-18, after this audit)
+
+Following the audit, four of the defects were repaired in the 1.1 document on
+the **non-local (jump form) branch**; G1 is flagged in place rather than fixed.
+The document still compiles (12 pages).
+
+| Defect | Repair |
+|---|---|
+| **G2** | $\mathfrak{g}$ corrected to $\mathfrak{u}(1)^7\cong(i\mathbb{R})^7$, $A_i = i\,a_i$ with $a_i$ real, fibre to $\mathbb{C}^N$. **Thm 4.1 is now true**: the connection terms cancel because $i a_i$ is skew-adjoint, and the proof shows that cancellation explicitly. Its derivative half remains conditional on G1. |
+| **G3** | Coercivity restated against the energy form; $B_\lambda(X,X)\ge\min\{1,\lambda\}\|X\|^2$ is then immediate. The spurious appeal to a lower bound on $\mathcal{K}$ (absent from the form) and to uniform positive-definiteness of $g^{ij}_{(\varphi)}$ (not well-posed) are both removed, with a remark saying why. |
+| **G5** | Nelson replaced by **Kato's form representation theorem** (Thm VI.2.1): a densely defined, non-negative, closed symmetric form *is* a unique self-adjoint operator. The circularity is gone; the statement is strengthened from essential self-adjointness on $C^\infty$ to self-adjointness on $\mathrm{Dom}(\hat H_\varphi)$. |
+| **G6** | The false "no numerical noise" clause deleted outright; the group law moved from observables to the propagator, $U(t+s)=U(t)U(s)$, and proved via **Stone's theorem**. |
+| **G1** | **Not repaired — flagged.** A remark at Def 3.3 states the obstruction, proves that strongly local forms on a totally disconnected set are trivial, and sets out the (A)/(B) fork. Branch (A) is adopted: construction of the jump kernel $J$ and closability of $\mathcal{E}_A$ remain open, and everything downstream is explicitly conditional on them. |
+
+**Net effect:** the two outright errors (G2, G6) are eliminated, two unsound
+proofs (G3, G5) are replaced by correct ones, and the one fatal obstruction is
+documented rather than hidden. The chain is still *not* closed — it now rests
+on two clearly-named open problems instead of on silent gaps.
+
+> Note the honest bookkeeping: G3 and G5 were not so much *solved* as
+> *relocated*. Both now reduce to "is $\mathcal{E}_A$ closed?", which is the
+> right place for the difficulty to sit, but it is still unanswered.
+
+---
+
+## Summary (as audited, before repairs)
+
 | # | Statement | Status |
 |---|---|---|
 | Prop 2.1 | Topological properties | ✅ verified |

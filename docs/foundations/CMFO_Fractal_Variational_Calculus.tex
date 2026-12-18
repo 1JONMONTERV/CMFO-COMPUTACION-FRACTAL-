@@ -34,7 +34,8 @@
 \newcommand{\bbC}{\mathbb{C}}
 \newcommand{\bbN}{\mathbb{N}}
 \newcommand{\bbT}{\mathbb{T}}
-\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}} % Forma de energía (Dirichlet)
+\newcommand{\cF}{\mathcal{F}} % Dominio de la forma
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cS}{\mathcal{S}}
 \newcommand{\cA}{\mathcal{A}}
@@ -131,6 +132,7 @@ Equivalentemente, $T^7_\varphi = \bigcap_{k=0}^\infty C_k$ donde $C_0 = [0, 2\pi
 \end{definition}
 
 \begin{proposition}[Propiedades topológicas]
+\label{prop:topologia}
 $T^7_\varphi$ es compacto, completo y totalmente disconexo (si $\varphi > 7^{1/7}$).
 \end{proposition}
 \begin{proof}
@@ -153,6 +155,7 @@ Sea $\mu_\varphi$ la medida de Hausdorff $s$-dimensional restringida a $T^7_\var
 \end{definition}
 
 \begin{definition}[Métrica inducida]
+\label{def:metrica_inducida}
 La métrica $g_{(\varphi)}$ en $T^7_\varphi$ es la restricción de la métrica euclidiana $\bbR^7$ al conjunto fractal, reescalada para que el diámetro total sea $2\pi$.
 \end{definition}
 
@@ -165,18 +168,54 @@ Sea $G = U(1)^7$ el grupo de Lie toroidal. Un \emph{fibrado principal fractal} $
 \end{definition}
 
 \begin{definition}[Conexión de gauge fractal]
-Una conexión de gauge fractal $A^{(\varphi)}$ es una 1-forma en $T^7_\varphi$ con valores en el álgebra de Lie $\mathfrak{g} \cong \bbR^7$ dada localmente por:
+\label{def:conexion}
+Una conexión de gauge fractal $A^{(\varphi)}$ es una 1-forma en $T^7_\varphi$ con
+valores en el álgebra de Lie $\mathfrak{g} = \mathfrak{u}(1)^7 \cong (i\bbR)^7$
+dada localmente por:
 \[
-A^{(\varphi)} = \sum_{i=1}^7 A^{(\varphi)}_i(\theta) d\theta_i,
+A^{(\varphi)} = \sum_{i=1}^7 A^{(\varphi)}_i(\theta)\, d\theta_i,
+\qquad
+A^{(\varphi)}_i(\theta) = i\, a^{(\varphi)}_i(\theta)\, T_i,
 \]
-donde los coeficientes son funciones Hölder-continuas con exponente $\alpha = \log \varphi$:
+donde $T_i$ son los generadores de $\mathfrak{g}$ y los coeficientes
+\emph{reales} $a^{(\varphi)}_i$ son Hölder-continuos con exponente
+$\alpha = \log\varphi$:
 \[
-A^{(\varphi)}_i(\theta) = \varphi^{-i} \sum_{k=0}^\infty \varphi^{-\alpha k} \sin(\varphi^k \theta_i) \cdot T_i,
+a^{(\varphi)}_i(\theta) = \varphi^{-i} \sum_{k=0}^\infty \varphi^{-\alpha k} \sin(\varphi^k \theta_i).
 \]
-con $T_i$ generadores de $\mathfrak{g}$.
 \end{definition}
 
+\begin{remark}[Corrección: el álgebra de $U(1)^7$ es imaginaria]
+\label{rem:algebra-imaginaria}
+Versiones anteriores de este documento declaraban $\mathfrak{g}\cong\bbR^7$ con
+coeficientes $A^{(\varphi)}_i$ reales. Esto es incompatible con
+$G=U(1)^7$: el álgebra de Lie de $U(1)$ es $i\bbR$, no $\bbR$. La diferencia no
+es cosmética. Un $A^{(\varphi)}_i$ real actúa como operador de multiplicación
+\emph{autoadjunto}, mientras que $i\,a^{(\varphi)}_i$ es \emph{antiadjunto}.
+De ello depende que $\nabla^{(\varphi)}_i$ sea compatible con la métrica, que la
+holonomía viva en $U(1)$ y que valga la identidad de Green
+(\cref{thm:green_fractal}); con la convención real, esa identidad es falsa.
+
+Por la misma razón las secciones se toman con fibra \textbf{compleja}
+$\bbC^N$: una conexión $U(1)$ no actúa sobre un fibrado real. Donde este
+documento escribe $\bbR^N$ para el espacio de estados, léase $\bbC^N$, con el
+producto interno hermítico $\inner{X}{Y}=\int \overline{X}\cdot Y \, d\mu_\varphi$.
+\end{remark}
+
+\begin{remark}[El exponente de Hölder y la no-diferenciabilidad de $a^{(\varphi)}_i$]
+La serie que define $a^{(\varphi)}_i$ es una \emph{función de Weierstrass}:
+para $0<\alpha<1$ --- y aquí $\alpha=\log\varphi\approx 0.4812$ --- es
+continua en todo punto y diferenciable en ninguno. Para una conexión basta la
+continuidad, de modo que esto no invalida la \cref{def:conexion}. Pero implica
+que la curvatura
+$F_{ij}=\partial_i A_j - \partial_j A_i + [A_i,A_j]$ no está definida por esta
+vía, y que ningún argumento posterior puede derivar $a^{(\varphi)}_i$.
+Este documento nunca forma $F_{ij}$; quien lo intente debe construirla por
+otros medios.
+\end{remark}
+
 \begin{theorem}[Convergencia uniforme]
+\label{thm:convergencia}
 La serie que define $A^{(\varphi)}_i(\theta)$ converge uniformemente en $T^7_\varphi$.
 \end{theorem}
 \begin{proof}
@@ -188,11 +227,72 @@ La serie $\sum_{k=0}^\infty e^{-k (\log \varphi)^2}$ converge (serie geométrica
 \end{proof}
 
 \begin{definition}[Derivada covariante fractal]
+\label{def:derivada_covariante}
 Para una sección $\psi \in \Gamma(E)$ del fibrado asociado $E = P \times_G V$, definimos:
 \[
 \nabla^{(\varphi)}_i \psi := \partial_{\theta_i} \psi + A^{(\varphi)}_i(\theta) \psi.
 \]
 \end{definition}
+
+\begin{remark}[\textbf{Obstrucción abierta}: $\partial_{\theta_i}$ no existe en $T^7_\varphi$]
+\label{rem:obstruccion-derivada}
+Esta definición \textbf{no está justificada} tal como se enuncia, y la
+obstrucción es estructural, no un detalle técnico.
+
+La \cref{prop:topologia} establece que $T^7_\varphi$ es \emph{totalmente
+disconexo} para $\varphi > 7^{1/7} \approx 1.320469$, rango adoptado por la
+\cref{ass:phi} (el valor de trabajo es $\varphi = 1.618034$). Un conjunto
+totalmente disconexo no contiene ningún arco no constante, en particular ningún
+segmento en la dirección $\theta_i$: el cociente incremental que definiría
+$\partial_{\theta_i}\psi$ carece de puntos sobre los cuales tomar el límite. No
+hay espacio tangente.
+
+Leer $\partial_{\theta_i}\equiv 0$ tampoco salva la construcción. Como
+$\sup|a^{(\varphi)}_i| \le \varphi^{-i}\big(1-e^{-(\log\varphi)^2}\big)^{-1}
+= 4.8377\,\varphi^{-i}$ por la \cref{thm:convergencia}, se tendría
+$\nabla^{(\varphi)}_i\psi = A^{(\varphi)}_i\psi$ acotado, la norma de
+$H^{1,2}_\varphi$ sería equivalente a la de $L^2$, y $\Delta^{(\varphi)}_A$
+resultaría un operador de multiplicación acotado: sin elipticidad, sin
+acoplamiento espacial y con \cref{thm:lax_milgram_fractal} vacío.
+
+\medskip
+\noindent\textbf{Por qué las formas de Dirichlet \emph{locales} tampoco sirven.}
+El remedio estándar es sustituir $\partial_{\theta_i}$ por una forma de energía.
+Pero una forma de Dirichlet regular y \emph{fuertemente local} corresponde a una
+difusión con trayectorias continuas; en un espacio totalmente disconexo toda
+trayectoria continua es constante, luego el proceso no se mueve y
+$\cE \equiv 0$. \emph{Sobre $T^7_\varphi$ tal como está definido, toda forma
+fuertemente local es trivial.}
+
+\medskip
+\noindent\textbf{La bifurcación.} Las dos hipótesis del documento tiran en
+direcciones opuestas:
+\begin{itemize}
+\item \textbf{(A) Forma no-local (rama adoptada).} Conservar $\varphi$, la OSC
+      y $\dim_H = \log 7/\log\varphi \approx 4.0438$, y sustituir
+      $\partial_{\theta_i}$ por una forma de Dirichlet \emph{de salto}
+      \[
+      \cE(u,v)=\iint_{T^7_\varphi\times T^7_\varphi}\big(u(x)-u(y)\big)\overline{\big(v(x)-v(y)\big)}\,J(dx,dy),
+      \]
+      con núcleo $J$ autosimilar bajo el IFS. El generador asociado es entonces
+      de tipo \emph{Laplaciano fraccionario}, \textbf{no} un Laplaciano local:
+      la ecuación de \cref{thm:euler_lagrange} deja de ser una ecuación de ondas
+      local. Toda afirmación de escala y dimensión sobrevive; la localidad no.
+\item \textbf{(B) Atractor conexo.} Conservar un Laplaciano local exigiendo que
+      las siete piezas se toquen, lo que fuerza $\varphi \le 7^{1/7}$. Entonces
+      la dimensión de similaridad excede $7$, la \cref{ass:osc} falla y
+      $\dim_H = \log 7/\log\varphi$ deja de ser válida. Se pierde además el
+      valor áureo de $\varphi$.
+\end{itemize}
+
+\noindent No se puede tener a la vez la dimensión limpia y un Laplaciano local.
+Este documento adopta la rama \textbf{(A)}. La construcción explícita del núcleo
+$J$ y la verificación de que $\cE$ es cerrada y regular \textbf{quedan
+pendientes}: hasta que existan, todo lo que sigue debe leerse como condicional a
+ellas. Véase \texttt{PROOF\_AUDIT.md} y el tratamiento por formas de Dirichlet
+de \texttt{CMFO\_Calculo\_Variacional\_Fractal\_Covariante\_v1.3.tex}, cuya
+hipótesis de localidad fuerte debe revisarse a la luz de lo anterior.
+\end{remark}
 
 \begin{theorem}[Regla de Leibniz]
 Para toda función $f \in C^\infty(T^7_\varphi)$ y sección $\psi \in \Gamma(E)$,
@@ -244,17 +344,56 @@ para todo $X, Y \in H^{1,2}_\varphi$.
 
 \begin{theorem}[Integración por partes fractal]
 \label{thm:green_fractal}
-Para $f, g \in H^{1,2}_\varphi$, se tiene la identidad débil:
+Sea $A^{(\varphi)}_i = i\,a^{(\varphi)}_i T_i$ con $a^{(\varphi)}_i$ real, como en
+la \cref{def:conexion}. Para $f,g \in H^{1,2}_\varphi(T^7_\varphi,\bbC^N)$ vale
+la identidad débil
 \[
-\int_{T^7_\varphi} f \nabla^{(\varphi)}_i g \, d\mu_\varphi = - \int_{T^7_\varphi} \nabla^{(\varphi)}_i f \cdot g \, d\mu_\varphi,
+\inner{f}{\nabla^{(\varphi)}_i g} = - \inner{\nabla^{(\varphi)}_i f}{g},
+\qquad
+\inner{u}{v} := \int_{T^7_\varphi} \overline{u}\cdot v \; d\mu_\varphi,
 \]
-donde la derivada se entiende en sentido distribucional.
+es decir, $\nabla^{(\varphi)}_i$ es antiadjunto, siempre que el término de
+derivada no produzca contribuciones de borde.
 \end{theorem}
 \begin{proof}
-Por densidad, basta probarlo para funciones suaves. Usando la teoría de formas de Dirichlet en fractales (Kigami, 2001), la medida $\mu_\varphi$ no tiene términos de borde bajo la \cref{ass:frontera} (periodicidad).
+Escribimos $\nabla^{(\varphi)}_i = \partial_{\theta_i} + i\,a^{(\varphi)}_i T_i$
+y tratamos los dos sumandos por separado.
+
+\emph{Término de conexión.} Como $a^{(\varphi)}_i$ es real y $T_i$ es un
+generador de $\mathfrak{u}(1)$, el operador de multiplicación por
+$i\,a^{(\varphi)}_i T_i$ es antiadjunto:
+\[
+\inner{f}{i a^{(\varphi)}_i T_i\, g}
+= i\!\int \overline{f}\, a^{(\varphi)}_i T_i\, g \,d\mu_\varphi
+= -\overline{\left(i\right)}\!\int \overline{f}\,a^{(\varphi)}_i T_i\,g\,d\mu_\varphi
+= -\inner{i a^{(\varphi)}_i T_i\, f}{g},
+\]
+donde se usó $\overline{i\,a^{(\varphi)}_i} = -i\,a^{(\varphi)}_i$. Los dos
+términos de conexión \emph{se cancelan}.
+
+\emph{Término de derivada.} Bajo la \cref{ass:frontera} (periodicidad) la medida
+$\mu_\varphi$ no produce términos de borde, de modo que
+$\inner{f}{\partial_{\theta_i} g} = -\inner{\partial_{\theta_i} f}{g}$ en sentido
+distribucional. Sumando ambas contribuciones se obtiene la identidad.
 \end{proof}
 
+\begin{remark}[Qué se corrigió, y qué sigue abierto]
+Versiones anteriores enunciaban esta identidad con $A^{(\varphi)}_i$ \emph{real}.
+En ese caso es \textbf{falsa}: ambos lados difieren por
+$2\int \overline{f}\,A^{(\varphi)}_i g\,d\mu_\varphi$, que se anula sólo si
+$A^{(\varphi)}_i\equiv 0$. La cancelación exhibida arriba es exactamente la
+razón por la que el álgebra de $U(1)^7$ debe ser imaginaria
+(\cref{rem:algebra-imaginaria}): con la convención corregida el teorema es
+cierto, con la anterior no lo era.
+
+El término de conexión queda así establecido de forma incondicional. El término
+de derivada, en cambio, hereda la \cref{rem:obstruccion-derivada}: mientras
+$\partial_{\theta_i}$ no se sustituya por la forma de salto de la rama~(A), esa
+mitad del argumento permanece condicional.
+\end{remark}
+
 \begin{theorem}[Ecuaciones de Euler–Lagrange fractales]
+\label{thm:euler_lagrange}
 Si $X \in C^1(I, H^{1,2}_\varphi)$ es un extremal de $\cS_\varphi$, entonces satisface en sentido débil:
 \[
 \partial_t^2 X - \Delta^{(\varphi)}_A X + \frac{\partial \mathcal{K}}{\partial X} = 0.
@@ -284,8 +423,38 @@ B(X,X) \geq \alpha \norm{X}_{H^{1,2}_\varphi}^2.
 \]
 \end{theorem}
 \begin{proof}
-Usando que $g^{ij}_{(\varphi)}$ es definida positiva uniformemente en $T^7_\varphi$ y la cota inferior de $\cK$.
+Reformulamos la parte espacial mediante la forma de energía $\cE$ de la
+rama~(A) (\cref{rem:obstruccion-derivada}), en lugar de la contracción con
+$g^{ij}_{(\varphi)}$. Sea entonces
+\[
+B_\lambda(X,Y) = \inner{\partial_t X}{\partial_t Y} + \cE_A(X,Y) + \lambda \inner{X}{Y},
+\]
+con $\cE_A$ la forma de salto perturbada por la conexión. Si $\cE_A$ es cerrada
+y no negativa --- es decir $\cE_A(X,X)\ge 0$ ---, entonces para todo
+$\lambda>0$,
+\[
+B_\lambda(X,X) \;=\; \norm{\partial_t X}_{L^2}^2 + \underbrace{\cE_A(X,X)}_{\ge 0} + \lambda\norm{X}_{L^2}^2
+\;\ge\; \min\{1,\lambda\}\,\norm{X}^2_{H^{1,2}_\varphi},
+\]
+donde la norma de $H^{1,2}_\varphi$ se toma, coherentemente con la rama~(A),
+como $\norm{X}^2 = \norm{X}^2_{L^2} + \cE_A(X,X) + \norm{\partial_t X}^2_{L^2}$.
+La coercividad es por tanto inmediata con $\alpha = \min\{1,\lambda\}$.
 \end{proof}
+
+\begin{remark}[Qué se corrigió aquí]
+La demostración anterior invocaba ``la cota inferior de $\cK$''. El potencial
+$\cK$ \textbf{no aparece} en $B$: el término de orden cero es $\lambda X\cdot Y$.
+Esa hipótesis era ajena al enunciado. Invocaba además la definida-positividad
+uniforme de $g^{ij}_{(\varphi)}$, que no es sólo indemostrada sino
+\emph{mal planteada}: las componentes $g^{ij}_{(\varphi)}$ serían una forma
+bilineal sobre espacios tangentes, y por la \cref{rem:obstruccion-derivada} no
+los hay. La \cref{def:metrica_inducida} define una \emph{distancia} restringida,
+que no suministra tales componentes.
+
+Con la forma de energía en su lugar, la coercividad deja de ser el paso difícil
+y se vuelve trivial. La dificultad real se desplaza, honestamente, a construir
+$\cE_A$ y probar que es cerrada --- pendiente en la rama~(A).
+\end{remark}
 
 \begin{theorem}[Lax–Milgram fractal]
 \label{thm:lax_milgram_fractal}
@@ -348,11 +517,48 @@ Cálculo directo de las derivadas funcionales de $H_\varphi$.
 
 \begin{proposition}[Autoadjunción del Hamiltoniano]
 \label{prop:autoadjunto}
-El operador $\hat{H}_\varphi$ asociado a $H_\varphi$ vía cuantización canónica es esencialmente autoadjunto en el dominio $C^\infty(T^7_\varphi) \otimes \bbC^N \subset L^2(T^7_\varphi, d\mu_\varphi; \bbC^N)$.
+El operador $\hat{H}_\varphi$ asociado a la forma $\cE_A$ es autoadjunto y no
+negativo en su dominio natural
+$\mathrm{Dom}(\hat H_\varphi)\subset\cF\subset L^2(T^7_\varphi, d\mu_\varphi; \bbC^N)$,
+donde $\cF$ es el dominio de la forma.
+
+\emph{Nota.} El enunciado anterior afirmaba autoadjunción \emph{esencial} sobre
+$C^\infty(T^7_\varphi)\otimes\bbC^N$. Se ha modificado por dos razones: ese
+dominio es el que cuestiona la \cref{rem:obstruccion-derivada}, y la ruta por
+formas entrega autoadjunción propia sobre $\mathrm{Dom}(\hat H_\varphi)$, que es
+más fuerte y no requiere hablar de clausura.
 \end{proposition}
 \begin{proof}
-Se verifica que $\hat{H}_\varphi$ es simétrico y su dominio es denso. La esencial autoadjunción se sigue del teorema de Nelson (1972) aplicado al semigrupo de contracción generado.
+No se argumenta por simetría más densidad, ni por el teorema de Nelson. En la
+rama~(A) el operador se obtiene \emph{de la forma}, y la autoadjunción es
+entonces automática.
+
+Sea $\cE_A$ la forma de salto perturbada por la conexión de la
+\cref{rem:obstruccion-derivada}, con dominio $\cF\subset L^2(T^7_\varphi,\mu_\varphi;\bbC^N)$.
+Por la \cref{thm:green_fractal} el término de conexión es antiadjunto, luego
+$\cE_A$ es \emph{simétrica}; es no negativa y, por hipótesis de la rama~(A),
+\emph{cerrada}. El teorema de representación de formas de Kato
+(\emph{Perturbation Theory for Linear Operators}, Teorema VI.2.1) asocia a toda
+forma simétrica, densamente definida, no negativa y cerrada un \emph{único}
+operador autoadjunto $\hat{H}_\varphi\ge 0$ con
+$\inner{\hat{H}_\varphi u}{v} = \cE_A(u,v)$ para $u\in\mathrm{Dom}(\hat H_\varphi)$,
+$v\in\cF$. La autoadjunción no requiere verificación adicional: es parte de la
+conclusión del teorema.
 \end{proof}
+
+\begin{remark}[Qué se corrigió aquí]
+La demostración anterior era circular: invocaba ``el semigrupo de contracción
+generado'' por $\hat{H}_\varphi$ para probar que $\hat{H}_\varphi$ es
+autoadjunto, cuando la existencia de ese semigrupo es precisamente lo que la
+autoadjunción proporciona. Observaba además que el operador es simétrico con
+dominio denso, lo cual \emph{no} implica esencial autoadjunción --- esa brecha
+es lo que miden los índices de deficiencia, que no se calculaban. Y el teorema
+de Nelson exige un operador de comparación $N$ con cotas explícitas que no se
+exhibían.
+
+La ruta por formas evita las tres objeciones de una vez, al precio de trasladar
+toda la carga a la clausurabilidad de $\cE_A$ --- que es donde debe estar.
+\end{remark}
 
 % ========== SECCIÓN 7: ÁLGEBRA DE OPERADORES Y EVOLUCIÓN ==========
 \section{Álgebra de operadores y evolución unitaria}
@@ -380,16 +586,42 @@ donde $\ad_{\hat{H}_\varphi}(B) = [\hat{H}_\varphi, B]$.
 Estándar en mecánica cuántica, válido porque $\hat{H}_\varphi$ es autoadjunto.
 \end{proof}
 
-\begin{theorem}[Reversibilidad exacta]
-La evolución $\cO(t)$ es unitaria y reversible:
+\begin{theorem}[Reversibilidad de la evolución]
+\label{thm:reversibilidad}
+La familia $\{U(t)\}_{t\in\bbR}$ es un grupo unitario a un parámetro:
 \[
-\cO(t+s) = \cO(t) \circ \cO(s).
+U(t+s) = U(t)\,U(s), \qquad U(t)^{-1} = U(-t) = U(t)^{*}.
 \]
-No introduce ruido numérico al discretizar con métodos simplesécticos.
+En consecuencia la evolución de Heisenberg
+$\cO \mapsto \cO(t) = U(t)^{-1}\cO\,U(t)$ es un automorfismo de $\cA_\varphi$ y
+es reversible: $\big(\cO(t)\big)(-t) = \cO$.
 \end{theorem}
 \begin{proof}
-La unitariedad de $U(t)$ garantiza la reversibilidad. La ausencia de ruido numérico se debe a la conservación de la estructura simpléctica en la discretización (Verlet fractal).
+Por la \cref{prop:autoadjunto}, $\hat H_\varphi$ es autoadjunto, de modo que el
+teorema de Stone proporciona el grupo unitario fuertemente continuo
+$U(t)=\exp(it\hat H_\varphi)$ y la ley de grupo. La conjugación por unitarios
+preserva productos y adjuntos, luego es un automorfismo; componer con $-t$
+devuelve la identidad.
 \end{proof}
+
+\begin{remark}[Dos correcciones]
+\label{rem:correccion-reversibilidad}
+\textbf{(i) La ley de grupo iba sobre el objeto equivocado.} El enunciado
+anterior escribía $\cO(t+s)=\cO(t)\circ\cO(s)$ \emph{para los observables}. Eso
+es falso incluso en mecánica cuántica ordinaria: componer dos observables
+evolucionados no da el observable al tiempo $t+s$. La ley de grupo corresponde
+al propagador $U$, como arriba.
+
+\textbf{(ii) La afirmación sobre ruido numérico era falsa y contradecía este
+mismo documento.} El enunciado anterior añadía: ``No introduce ruido numérico al
+discretizar con métodos simplécticos''. La \cref{prop:conservacion_energia},
+pocas líneas más abajo, afirma conservación de la energía \emph{hasta}
+$\mathcal{O}(\Delta t^2)$. La proposición es la correcta. Un integrador
+simpléctico conserva exactamente un hamiltoniano \emph{modificado} (de sombra) y
+el verdadero sólo hasta una oscilación acotada; Verlet es de segundo orden. Para
+$\Delta t$ finito hay error, y la cláusula se ha eliminado en vez de
+reconciliarse, porque era insostenible.
+\end{remark}
 
 % ========== SECCIÓN 8: CONEXIÓN CON EL AUTÓMATA CMFO ==========
 \section{Conexión con el autómata CMFO discreto}
@@ -407,6 +639,7 @@ P^{n+1} &= P^{n+1/2} - \frac{\Delta t}{2} \left( \Delta^{(\varphi)}_A X^{n+1} - 
 \end{definition}
 
 \begin{proposition}[Conservación de la energía fractal]
+\label{prop:conservacion_energia}
 El esquema de Verlet fractal conserva la energía discreta $H_\varphi(X^n,P^n)$ hasta términos de orden $\mathcal{O}(\Delta t^2)$.
 \end{proposition}
 

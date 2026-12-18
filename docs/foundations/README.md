@@ -63,6 +63,7 @@ These three variational documents are **not** successive drafts of one text; the
 
 - **Done:** the proof audit — [`PROOF_AUDIT.md`](PROOF_AUDIT.md). The two questions it was commissioned to answer turned out not to be the binding constraint; the construction fails earlier, at the covariant derivative.
 - **Next:** audit `..._Covariante_v1.3.tex`, now the load-bearing document. Note its "fuertemente local" hypothesis is subject to the same triviality argument — see the audit.
+- **[`COMPRESSION_LIMITS.md`](COMPRESSION_LIMITS.md)** — the provable minimum for fractal compression: $D_1 = d_H = 4.0438$ gives $\log_2 7 = 2.807$ bits per level of refinement, and the bound is tight. Also why "compress anything to a minimum" has no solution.
 - **[`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)** — what is unsolved and what is solvable, in three categories: solvable with known $d$-set theory (P1–P4), under-specified pending a definition, and settled negatively.
 - Appendices A (Dirichlet forms summary), B (complete fractal Lax–Milgram proof) and C (Julia reference code) of document 1 are **one-line placeholders**. Appendix B is where the result above would actually be earned.
 - Reconcile the three treatments, or state plainly which is canonical.

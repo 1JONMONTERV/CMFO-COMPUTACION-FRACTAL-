@@ -7,10 +7,32 @@ Compresses data using fractal self-similarity and reversible hashing.
 Key Concept:
 1. Detect fractal patterns in data (self-similarity)
 2. Store only the "seed" + transformation rules
-3. Use reversible hash to encode/decode
-4. Reconstruct exact original from compressed form
+3. Reconstruct an APPROXIMATION of the original from the compressed form
 
-Example: 8K video → Fractal seed → Reversible hash → Exact recovery
+IMPORTANT - measured behaviour, not aspiration (2026-12-18):
+
+  input                      ratio    lossless   max abs error
+  -------------------------  -------  ---------  -------------
+  self-similar (tiled sine)   3.68x   NO         1.4e-10
+  random                      0.39x   yes        0
+
+  * This codec is LOSSY on data it compresses. Blocks are matched at
+    correlation >= 0.9 and rebuilt as scale*ref + offset, which matches
+    mean and standard deviation, not values. Earlier versions of this
+    docstring claimed "Reconstruct exact original" and "Exact recovery";
+    that is false and has been removed.
+  * On incompressible input it EXPANDS the data (0.39x = 2.5x larger).
+    It is "lossless" there only because no blocks matched, so everything
+    was stored verbatim plus JSON overhead.
+
+  Both rows are forced by the pigeonhole principle, not by this
+  implementation: no lossless codec shrinks every input. For the provable
+  minimum for self-similar data - log2(7) = 2.807 bits per level of
+  refinement on T^7_phi, which is tight - see
+  docs/foundations/COMPRESSION_LIMITS.md.
+
+For lossless round-trip of text, use cmfo/compression.py, which wraps
+zlib DEFLATE.
 """
 
 import numpy as np

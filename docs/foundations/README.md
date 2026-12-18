@@ -62,7 +62,8 @@ These three variational documents are **not** successive drafts of one text; the
 ## Open work
 
 - **Done:** the proof audit — [`PROOF_AUDIT.md`](PROOF_AUDIT.md). The two questions it was commissioned to answer turned out not to be the binding constraint; the construction fails earlier, at the covariant derivative.
-- **Next:** audit `..._Covariante_v1.3.tex`, now the load-bearing document. Its open questions are different: whether the energy form is closable, and whether the gauge perturbation is relatively bounded.
+- **Next:** audit `..._Covariante_v1.3.tex`, now the load-bearing document. Note its "fuertemente local" hypothesis is subject to the same triviality argument — see the audit.
+- **[`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)** — what is unsolved and what is solvable, in three categories: solvable with known $d$-set theory (P1–P4), under-specified pending a definition, and settled negatively.
 - Appendices A (Dirichlet forms summary), B (complete fractal Lax–Milgram proof) and C (Julia reference code) of document 1 are **one-line placeholders**. Appendix B is where the result above would actually be earned.
 - Reconcile the three treatments, or state plainly which is canonical.
 

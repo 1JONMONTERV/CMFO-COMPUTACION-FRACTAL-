@@ -235,8 +235,9 @@ Ordered by value per effort.
    just proved totally disconnected. 3 of 16 statements verified, 8 broken or
    absent; Thm 4.1 is false as written and Thm 7.2 contradicts Prop 8.1.
    **`..._Covariante_v1.3.tex` (Dirichlet forms) is now canonical.**
-   *Next:* audit v1.3 — different open questions (is the energy form closable,
-   is the gauge perturbation relatively bounded).
+   *Next:* see [`docs/foundations/OPEN_PROBLEMS.md`](docs/foundations/OPEN_PROBLEMS.md).
+   The branch-(A) gaps are solvable with existing $d$-set theory; the real
+   open question is the spectral dimension of $T^7_\varphi$.
 2. **Correct `README.md`.** It is the first thing anyone reads and it is the
    most clearly refuted document in the repository.
 3. **Restore the 64 deleted files** from `3f89302^` and publish the real pass

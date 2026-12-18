@@ -295,6 +295,11 @@ itself. **Every statement about calculus on it is affected by G1.**
 
 ## Summary
 
+> **See also [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)**: which of the gaps below
+> are solvable with existing theory (most of them — $T^7_\varphi$ is an Ahlfors
+> $d$-regular set and jump Dirichlet forms on such sets are standard), which are
+> merely under-specified, and which are settled negatively.
+
 ## Repairs applied (2026-12-18, after this audit)
 
 Following the audit, four of the defects were repaired in the 1.1 document on
